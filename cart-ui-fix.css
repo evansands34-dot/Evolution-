@@ -1,0 +1,103 @@
+/* Product detail layout and cart feedback/thumbnail overrides. */
+body[data-page="product"] .main .product-detail {
+  display: block !important;
+  width: min(1180px, 100%) !important;
+  max-width: 1180px !important;
+  margin: 20px auto !important;
+  padding: clamp(14px, 3vw, 32px) !important;
+}
+body[data-page="product"] .main .product-detail .detail-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+  align-items: center !important;
+  gap: clamp(20px, 4vw, 56px) !important;
+  width: 100% !important;
+}
+body[data-page="product"] .main .product-detail .detail-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: min(68vh, 620px) !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: clamp(8px, 1.5vw, 20px) !important;
+  margin: 0 auto !important;
+}
+body[data-page="product"] .main .detail-copy { min-width: 0 !important; }
+@media (max-width: 700px) {
+  body[data-page="product"] .main .product-detail .detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+  body[data-page="product"] .main .product-detail .detail-image {
+    width: min(100%, 380px) !important;
+    max-height: 46vh !important;
+  }
+}
+
+/* A visible, accessible confirmation after any product add button is clicked. */
+.cart-added-toast {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  width: max-content !important;
+  max-width: calc(100vw - 32px) !important;
+  padding: 14px 20px !important;
+  color: #fff !important;
+  background: #171717 !important;
+  border: 1px solid #777 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .75) !important;
+  font: 700 16px/1.35 Arial, sans-serif !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+/* Prevent global product-image rules from enlarging cart/checkout thumbnails. */
+body[data-page="cart"] .cart-item img {
+  display: block !important;
+  width: 56px !important;
+  height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
+  object-fit: contain !important;
+  flex: 0 0 56px !important;
+}
+#compactCheckoutOverlay .compact-checkout-item {
+  grid-template-columns: 34px minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  padding: 7px !important;
+}
+#compactCheckoutOverlay .compact-checkout-item img {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  object-fit: contain !important;
+  flex: 0 0 34px !important;
+}
+@media (max-width: 480px) {
+  .cart-added-toast { right: 12px !important; bottom: 12px !important; }
+  body[data-page="cart"] .cart-item img {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    flex-basis: 48px !important;
+  }
+  #compactCheckoutOverlay .compact-checkout-item { grid-template-columns: 30px minmax(0, 1fr) auto !important; }
+  #compactCheckoutOverlay .compact-checkout-item img {
+    width: 30px !important;
+    height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    flex-basis: 30px !important;
+  }
+}
