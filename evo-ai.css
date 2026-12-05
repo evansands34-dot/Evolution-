@@ -55,47 +55,72 @@
   border: 1px solid #444448;
 }
 
-/* Keep the navigation horizontal at the top and the AI launcher circular. */
-.top-nav {
+/* Force navigation into a horizontal bar, whether or not the JS mover has run. */
+body[data-page]:not([data-page="signin"]) .layout {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-top: 0 !important;
+}
+
+body[data-page]:not([data-page="signin"]) .sidebar:not([hidden]),
+body[data-page]:not([data-page="signin"]) .top-nav {
   position: sticky !important;
   top: 0 !important;
   z-index: 1000 !important;
   display: flex !important;
+  flex: 0 0 auto !important;
   flex-direction: row !important;
   align-items: center !important;
+  gap: .55rem !important;
   width: 100% !important;
-  min-height: 58px;
+  min-height: 58px !important;
   margin: 0 !important;
-  overflow-x: auto;
+  padding: .55rem clamp(.75rem, 3vw, 2.5rem) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.1) !important;
+  border-radius: 0 !important;
   background: #171719 !important;
 }
 
-.layout.layout-nav-moved,
-.layout.layout-nav-moved > .main {
-  display: block !important;
-  width: 100% !important;
-  max-width: none !important;
+body[data-page]:not([data-page="signin"]) .sidebar:not([hidden]) .side-title,
+body[data-page]:not([data-page="signin"]) .top-nav-label {
+  flex: 0 0 auto !important;
+  margin: 0 .45rem 0 0 !important;
+  white-space: nowrap;
 }
 
-.sidebar[hidden] { display: none !important; }
-
-/* Cover both the moved top-nav teaser and the original sidebar teaser. */
-body[data-page] :is(.top-nav, .sidebar) .ai-teaser,
-body[data-page] .top-nav-ai.ai-teaser {
-  display: flex !important;
+body[data-page]:not([data-page="signin"]) .sidebar:not([hidden]) .side-link,
+body[data-page]:not([data-page="signin"]) .top-nav .side-link {
+  display: inline-flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
-  justify-content: center !important;
-  margin-left: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: .62rem .82rem !important;
+  white-space: nowrap !important;
+  border-radius: 999px !important;
 }
 
-body[data-page] :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton),
-body[data-page] .top-nav-ai.ai-teaser :is(button, a, [data-action="ai"], #aiButton) {
+body[data-page]:not([data-page="signin"]) .sidebar[hidden] {
+  display: none !important;
+}
+
+body[data-page]:not([data-page="signin"]) .top-nav-ai,
+body[data-page]:not([data-page="signin"]) .ai-teaser {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  background: transparent !important;
+}
+
+/* Circular Evo AI launcher with a monochrome gradient. */
+body[data-page]:not([data-page="signin"]) :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton),
+body[data-page]:not([data-page="signin"]) .top-nav-ai :is(button, a, [data-action="ai"], #aiButton) {
   display: grid !important;
   place-items: center !important;
   width: 56px !important;
@@ -119,14 +144,19 @@ body[data-page] .top-nav-ai.ai-teaser :is(button, a, [data-action="ai"], #aiButt
   cursor: pointer;
 }
 
-body[data-page] :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton):hover {
-  transform: translateY(-1px);
-  filter: brightness(1.12);
+body[data-page]:not([data-page="signin"]) .layout.layout-nav-moved,
+body[data-page]:not([data-page="signin"]) .layout.layout-nav-moved > .main,
+body[data-page]:not([data-page="signin"]) .layout > .main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
 }
 
-body[data-page] :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton):focus-visible {
-  outline: 2px solid #fff !important;
-  outline-offset: 3px;
+@media (max-width: 700px) {
+  body[data-page]:not([data-page="signin"]) .top-nav-label,
+  body[data-page]:not([data-page="signin"]) .sidebar:not([hidden]) > .side-title {
+    display: none !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -136,8 +166,8 @@ body[data-page] :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="
     height: min(70dvh, 560px);
     max-height: calc(100dvh - 20px);
   }
-  body[data-page] :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton),
-  body[data-page] .top-nav-ai.ai-teaser :is(button, a, [data-action="ai"], #aiButton) {
+  body[data-page]:not([data-page="signin"]) :is(.top-nav, .sidebar) .ai-teaser :is(button, a, [data-action="ai"], #aiButton),
+  body[data-page]:not([data-page="signin"]) .top-nav-ai :is(button, a, [data-action="ai"], #aiButton) {
     width: 48px !important;
     min-width: 48px !important;
     height: 48px !important;
