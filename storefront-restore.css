@@ -1,0 +1,88 @@
+/* Restore the storefront header and navigation presentation on the home page. */
+body[data-page="home"] .topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1001 !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(220px, 1fr) auto !important;
+  align-items: center !important;
+  min-height: 76px !important;
+  padding: 12px clamp(16px, 4vw, 56px) !important;
+  background: #0c0c0d !important;
+}
+
+body[data-page="home"] .search-wrap,
+body[data-page="home"] .searchbox {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body[data-page="home"] .searchbox {
+  min-height: 44px !important;
+}
+
+body[data-page="home"] .top-nav {
+  position: sticky !important;
+  top: 76px !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 58px !important;
+  overflow-x: auto !important;
+  background: #171719 !important;
+}
+
+body[data-page="home"] .top-nav .side-link {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+body[data-page="home"] .sidebar[hidden] {
+  display: none !important;
+}
+
+body[data-page="home"] .layout,
+body[data-page="home"] .layout > .main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body[data-page="home"] .evo-card img,
+body[data-page="home"] .product-card img.photo {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  opacity: 1 !important;
+}
+
+body[data-page="home"] .top-nav-ai button,
+body[data-page="home"] .top-nav-ai [data-action="ai"],
+body[data-page="home"] .ai-teaser button,
+body[data-page="home"] .ai-teaser [data-action="ai"] {
+  display: grid !important;
+  place-items: center !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  border: 1px solid rgba(255,255,255,.7) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #050505, #252525 38%, #888 70%, #fff) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 4px #000 !important;
+}
+
+@media (max-width: 700px) {
+  body[data-page="home"] .topbar {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+  }
+  body[data-page="home"] .top-nav {
+    top: 110px !important;
+  }
+}
