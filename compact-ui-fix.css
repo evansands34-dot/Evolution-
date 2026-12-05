@@ -1,0 +1,43 @@
+/* Evolution UI compactness and review removal overrides. */
+.topbar {
+  min-height: 58px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+.brand > span {
+  width: 26px !important;
+  height: 26px !important;
+}
+.searchbox {
+  height: 38px !important;
+}
+.profile-button {
+  min-height: 36px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+.avatar {
+  width: 24px !important;
+  height: 24px !important;
+}
+.top-nav {
+  min-height: 48px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+.top-nav .side-link {
+  padding: 7px 11px !important;
+}
+.layout {
+  padding-top: 16px !important;
+}
+
+/* Remove review ratings and review submission sections everywhere. */
+.rating,
+.evo-rating,
+.reviews,
+.review,
+#reviewForm,
+[class*="review"] {
+  display: none !important;
+}
