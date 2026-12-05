@@ -73,6 +73,15 @@
         width: 100% !important;
         max-width: none !important;
       }
+      body[data-page="cart"] .topbar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1001 !important;
+      }
+      body[data-page="cart"] .top-nav {
+        top: var(--cart-header-height, 76px) !important;
+        z-index: 1000 !important;
+      }
       @media (max-width: 700px) {
         .top-nav { padding-inline: .75rem; }
         .top-nav-label { display: none; }
@@ -80,6 +89,15 @@
       }
     `;
     if (!document.querySelector('#forced-top-navigation')) document.head.append(style);
+
+    if (document.body.dataset.page === 'cart') {
+      const updateHeaderHeight = () => {
+        document.documentElement.style.setProperty('--cart-header-height', `${header.getBoundingClientRect().height}px`);
+      };
+      updateHeaderHeight();
+      if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+      else window.addEventListener('resize', updateHeaderHeight, { passive: true });
+    }
   }
 
   if (document.readyState === 'loading') {
